@@ -53,16 +53,6 @@
       ]
     },
     {
-      "groupName": "wishly",
-      "matchDatasources": [
-        "docker"
-      ],
-      "enabled": false,
-      "matchPackageNames": [
-        "/wishly/"
-      ]
-    },
-    {
       "groupName": "node-feature-discovery",
       "matchDatasources": [
         "docker",
@@ -139,6 +129,34 @@
       ],
       "versioning": "loose",
       "allowedVersions": "/^\\d{1,2}\\.\\d+(\\.\\d+)?$/"
+    },
+    {
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/home-operations/home-assistant"
+      ],
+      "allowedVersions": "!/\\.0$/"
+    },
+    {
+      "matchDatasources": [
+        "helm"
+      ],
+      "matchPackageNames": [
+        "kube-prometheus-stack",
+        "traefik",
+        "teleport-cluster"
+      ],
+      "separateMajorMinor": false
+    },
+    {
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "labels": [
+        "major"
+      ]
     }
   ],
   "platformAutomerge": true
