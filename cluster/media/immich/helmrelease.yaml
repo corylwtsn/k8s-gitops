@@ -62,6 +62,11 @@ spec:
                 repository: ghcr.io/immich-app/immich-server
                 pullPolicy: IfNotPresent
                 tag: v3.4.3@sha256:28d427a66d98fd2812211fb596639eab213d3450472b458601cf8de8d2e81440
+      persistence:
+        cache:
+          enabled: true
+          type: emptyDir
+          sizeLimit: 2Gi
       route:
         main:
           kind: HTTPRoute
