@@ -42,12 +42,3 @@ spec:
 
     postgresql:
       enabled: false
-
-    oidc:
-      enabled: true
-      existingSecret: "planka"
-      issuerUrl: "https://auth.wat.sn/application/o/planka/"
-      admin:
-        rolesAttribute: groups
-        roles:
-          - planka-admin
