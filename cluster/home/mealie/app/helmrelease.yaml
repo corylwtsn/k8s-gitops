@@ -61,10 +61,10 @@ spec:
                   secretKeyRef:
                     name: mealie
                     key: oidc_client_secret
-              OIDC_ADMIN_GROUP: mealie-admins
+              OIDC_ADMIN_GROUP: mealie_admins
               # OIDC_USER_GROUP: mealie-users
               OIDC_AUTO_REDIRECT: true
-              # OIDC_PROVIDER_NAME: Authnetik
+              OIDC_PROVIDER_NAME: Pocket ID
               
     service:
       main:
