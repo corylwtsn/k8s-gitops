@@ -83,16 +83,6 @@
       ]
     },
     {
-      "groupName": "planka",
-      "matchDatasources": [
-        "docker",
-        "helm"
-      ],
-      "matchPackageNames": [
-        "/planka/"
-      ]
-    },
-    {
       "groupName": "1password connect",
       "matchDatasources": [
         "docker"
