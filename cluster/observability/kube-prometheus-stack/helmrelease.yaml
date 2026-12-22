@@ -98,12 +98,16 @@ spec:
           root_url: https://grafana.internal.wat.sn
         auth.generic_oauth:
           enabled: true
-          name: Authentik
-          scopes: openid profile email goauthentik.io/userinfo
-          auth_url: https://auth.wat.sn/application/o/authorize/
-          token_url: https://auth.wat.sn/application/o/token/
-          api_url: https://auth.wat.sn/application/o/userinfo/
-          role_attribute_path: contains(groups[*], 'grafana-admins') && 'Admin' || 'Viewer'
+          name: Pocket ID
+          scopes: openid profile email groups
+          auth_url: https://login.wat.sn/authorize
+          token_url: https://login.wat.sn/api/oidc/token
+          api_url: https://login.wat.sn/api/oidc/userinfo
+          use_pkce: true
+          login_attribute_path: preferred_username
+          name_attribute_path: name
+          role_attribute_path: contains(groups[*], 'grafana_admins') && 'Admin' || 'Viewer'
+          oauth_allow_insecure_email_lookup: true
           allow_sign_up: true
         users:
           auto_assign_org_role: Viewer
