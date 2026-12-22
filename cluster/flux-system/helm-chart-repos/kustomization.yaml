@@ -15,7 +15,6 @@ resources:
   - metallb.yaml
   - piraeus.yaml
   - node-feature-discovery.yaml
-  - planka.yaml
   - renovate.yaml
   - sealed-secrets.yaml
   - teleport.yaml
