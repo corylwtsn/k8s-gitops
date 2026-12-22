@@ -26,6 +26,7 @@ spec:
       remediateLastFailure: true
   values:
     replicaCount: 1
+    baseUrl: https://planka.wat.sn,https://planka.internal.wat.sn
     image:
       repository: ghcr.io/plankanban/planka
       pullPolicy: IfNotPresent
