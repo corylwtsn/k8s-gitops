@@ -59,6 +59,25 @@ spec:
                   periodSeconds: 30
                   timeoutSeconds: 5
               readiness: *probe
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  exec:
+                    command: ["/app/pocket-id", "healthcheck"]
+                  periodSeconds: 5
+                  failureThreshold: 60
+            resources:
+              requests:
+                cpu: 50m
+                memory: 128Mi
+              limits:
+                memory: 512Mi
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop: ["ALL"]
 
     service:
       main:
@@ -86,3 +105,15 @@ spec:
           main:
             app:
               - path: /app/data
+      cache:
+        type: emptyDir
+        advancedMounts:
+          main:
+            app:
+              - path: /app/cache
+      tmp:
+        type: emptyDir
+        advancedMounts:
+          main:
+            app:
+              - path: /tmp
