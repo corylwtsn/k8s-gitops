@@ -1,0 +1,119 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: pocket-id
+  namespace: identity
+spec:
+  driftDetection:
+    mode: enabled
+  interval: 30m
+  dependsOn:
+    - name: pocket-id-postgres
+  chart:
+    spec:
+      chart: app-template
+      version: 5.0.1
+      sourceRef:
+        kind: HelmRepository
+        name: bjw-s-charts
+        namespace: flux-system
+  maxHistory: 3
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    remediation:
+      retries: 3
+      remediateLastFailure: true
+  # yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/app-template-5.0.1/charts/other/app-template/values.schema.json
+  values:
+    controllers:
+      main:
+        containers:
+          app:
+            image:
+              repository: ghcr.io/pocket-id/pocket-id
+              tag: v3.3.0@sha256:61e663242502fd0db1207219b3837ac08e6cfa3b82c5391b22852a5fd758aa75
+              pullPolicy: IfNotPresent
+            env:
+              APP_URL: https://login.wat.sn
+              TRUST_PROXY: true
+              DB_PROVIDER: postgres
+              PORT: 1411
+              TZ: America/New_York
+              DB_CONNECTION_STRING:
+                valueFrom:
+                  secretKeyRef:
+                    name: pocket-id-postgres-cluster-app
+                    key: uri
+            envFrom:
+              - secretRef:
+                  name: pocket-id-secrets
+            probes:
+              liveness: &probe
+                enabled: true
+                custom: true
+                spec:
+                  exec:
+                    command: ["/app/pocket-id", "healthcheck"]
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+              readiness: *probe
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  exec:
+                    command: ["/app/pocket-id", "healthcheck"]
+                  periodSeconds: 5
+                  failureThreshold: 60
+            resources:
+              requests:
+                cpu: 50m
+                memory: 128Mi
+              limits:
+                memory: 512Mi
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop: ["ALL"]
+
+    service:
+      main:
+        controller: main
+        ports:
+          http:
+            port: 1411
+
+    route:
+      main:
+        kind: HTTPRoute
+        hostnames:
+          - login.internal.wat.sn
+          - login.wat.sn
+        parentRefs:
+          - name: traefik-gateway
+            namespace: network
+            sectionName: websecure
+
+    persistence:
+      data:
+        type: persistentVolumeClaim
+        existingClaim: pocket-id-data
+        advancedMounts:
+          main:
+            app:
+              - path: /app/data
+      cache:
+        type: emptyDir
+        advancedMounts:
+          main:
+            app:
+              - path: /app/cache
+      tmp:
+        type: emptyDir
+        advancedMounts:
+          main:
+            app:
+              - path: /tmp
