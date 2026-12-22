@@ -57,6 +57,8 @@ data:
     credentials-file: /etc/cloudflared/creds/creds.json
 
     ingress:
+      - hostname: login.wat.sn
+        service: https://login.internal.wat.sn:443
       - hostname: auth.wat.sn
         service: https://auth.internal.wat.sn:443
       - hostname: photos.wat.sn
