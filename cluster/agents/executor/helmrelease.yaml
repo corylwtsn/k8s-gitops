@@ -36,7 +36,7 @@ spec:
           app:
             image:
               repository: ghcr.io/rhyssullivan/executor-selfhost
-              tag: v1.6.10@sha256:b9e001775d3eb7d662d347c8f7054333c78c1a4fd97cb5a86dc1d1d1406093b9
+              tag: 1.6.14@sha256:0b97b2a205b6ca53a63af59a4bbb15caddfdd7c90350e38ae9c226efafb35a5d
             env:
               EXECUTOR_WEB_BASE_URL: https://executor.internal.wat.sn
             resources:
